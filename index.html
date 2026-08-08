@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Event Design Proposal | SugahPlum Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #070707;
+            --card-dark: #121212;
+            --plum-header: #420420;
+            --plum-accent: #2b0215;
+            --gold-primary: #d4af37;
+            --gold-light: #f7e6ad;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --border-gold: #d4af37;
+            --text-main: #ffffff;
+            --text-muted: #cccccc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            padding: 20px 10px;
+            display: flex;
+            justify-content: center;
+            background-image: radial-gradient(circle at 50% 0%, #2b0215 0%, #070707 70%);
+        }
+
+        .proposal-container {
+            width: 100%;
+            max-width: 950px;
+            background: var(--card-dark);
+            border: 2px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 30px 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.9), 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Top Logo Section - Embedded SVG Vector Logo */
+        .logo-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 25px;
+        }
+
+        .svg-logo-wrapper {
+            max-width: 380px;
+            margin: 0 auto 10px auto;
+            display: block;
+        }
+
+        .proposal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        /* 2-Column Grid Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Plum Luxury Section Cards */
+        .plum-card {
+            background: var(--plum-accent);
+            border: 1px solid var(--border-gold);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .card-header-banner {
+            background: var(--plum-header);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 10px 15px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body {
+            padding: 18px 20px;
+        }
+
+        /* Form Control Items */
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 6px;
+        }
+
+        .info-label {
+            width: 100px;
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .info-value {
+            flex: 1;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Interactive Options Cards */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .option-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option-card:hover, .option-card.selected {
+            border-color: var(--gold-primary);
+            background: var(--plum-header);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .option-badge {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: #000;
+            font-family: 'Cinzel', serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 2px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .option-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .option-list {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+            list-style-position: inside;
+        }
+
+        .option-price {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-align: right;
+            border-top: 1px dashed rgba(212, 175, 55, 0.3);
+            padding-top: 8px;
+        }
+
+        /* Live Investment Summary */
+        .summary-box {
+            background: #000;
+            border: 2px solid var(--border-gold);
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            padding-top: 15px;
+            margin-top: 10px;
+            border-top: 2px solid var(--border-gold);
+        }
+
+        .retainer-banner {
+            background: var(--gold-gradient);
+            color: #000;
+            padding: 12px;
+            text-align: center;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        .retainer-banner h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Digital Signature Pad */
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .sig-container {
+            background: #000;
+            border: 1px solid var(--border-gold);
+            padding: 10px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 80px;
+            background: #0d0d0d;
+            border: 1px dashed rgba(212, 175, 55, 0.4);
+            cursor: crosshair;
+            display: block;
+        }
+
+        .clear-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.8);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        /* Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-main {
+            flex: 2;
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 16px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-main:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-sub {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 16px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .options-grid, .signature-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .proposal-container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="proposal-container">
+
+    <header class="logo-header">
+        <div class="svg-logo-wrapper">
+            <svg viewBox="0 0 500 130" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#d81b60">
+                    <path d="M 120 20 C 130 5, 145 0, 155 0 C 145 25, 130 50, 115 65 Z" />
+                    <path d="M 110 50 C 60 20, 10 50, 10 90 C 10 125, 50 130, 90 120 C 120 110, 135 85, 125 65 C 115 50, 90 55, 75 70 C 65 80, 70 95, 85 95 C 100 95, 105 80, 100 70 Z" />
+                    <text x="35" y="105" font-family="'Cinzel', serif" font-size="72" font-weight="900" fill="#ffffff">E</text>
+                </g>
+                <text x="170" y="55" font-family="'Great Vibes', cursive" font-size="48" fill="#d81b60">SugahPlum</text>
+                <text x="175" y="105" font-family="'Cinzel', serif" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="4">EVENTS</text>
+            </svg>
+        </div>
+        <div class="proposal-title">Luxury Event Design Proposal</div>
+    </header>
+
+    <form id="proposalForm" action="https://formsubmit.co/info@sugahplumevents.com" method="POST">
+        <input type="hidden" name="_subject" value="Accepted Luxury Event Design Proposal">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" id="selectedOptionInput" name="Selected Option" value="Option 1">
+        <input type="hidden" id="totalInvestmentInput" name="Total Investment" value="$2,825.00">
+        <input type="hidden" id="retainerInput" name="Required 50% Retainer" value="$1,412.50">
+
+        <div class="grid-2">
+            <div class="plum-card">
+                <div class="card-header-banner">👤 Client Information</div>
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">Name:</span><span class="info-value">Tavares White</span></div>
+                    <div class="info-row"><span class="info-label">Phone:</span><span class="info-value">(404) 889-9130</span></div>
+                    <div class="info-row"><span class="info-label">Email:</span><span class="info-value">Tarvares.white@gmail.com</span></div>
+                </div>
+            </div>
+
+            <div class="plum-card">
+                <div class="card-header-banner">📅 Event Details</div>
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">Event:</span><span class="info-value">60th Birthday Celebration</span></div>
+                    <div class="info-row"><span class="info-label">Theme:</span><span class="info-value">Riding into 50 / Black & Gold</span></div>
+                    <div class="info-row"><span class="info-label">Date:</span><span class="info-value">Saturday, September 5, 2026</span></div>
+                    <div class="info-row"><span class="info-label">Venue:</span><span class="info-value">8 Rivaz Event Space, Decatur, GA</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plum-card full-width" style="margin-bottom: 20px;">
+            <div class="card-header-banner">⭐ Proposed Event Services (Click to Select Option)</div>
+            <div class="card-body">
+                <div class="options-grid">
+                    
+                    <div class="option-card selected" id="opt1Card" onclick="selectOption(1, 1400.00)">
+                        <span class="option-badge">Option 1 Selected</span>
+                        <div class="option-title">Custom 8x8 Black & Gold Coroplast Display</div>
+                        <ul class="option-list">
+                            <li>High-resolution full-color custom display</li>
+                            <li>Lightweight 4mm Coroplast</li>
+                            <li>Black balloon garland / clusters</li>
+                            <li>5 ft. Slanted Black Arch</li>
+                            <li>Custom 8x8 floor wrap</li>
+                        </ul>
+                        <div class="option-price">$1,400.00</div>
+                    </div>
+
+                    <div class="option-card" id="opt2Card" onclick="selectOption(2, 1550.00)">
+                        <span class="option-badge">Option 2</span>
+                        <div class="option-title">Traditional 8x8 Pipe & Drape Backdrop</div>
+                        <ul class="option-list">
+                            <li>Pipe & drape framework with accent drapery</li>
+                            <li>Balloon décor enhancements</li>
+                            <li>5 ft. Slanted Black Arch</li>
+                            <li>Custom floor wrap</li>
+                        </ul>
+                        <div class="option-price">$1,550.00</div>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div style="background: rgba(0,0,0,0.5); padding: 12px; border-radius: 4px; border-left: 3px solid var(--gold-primary);">
+                        <strong style="color: var(--gold-light); font-size: 0.85rem;">ENTRYWAY INCLUDED:</strong>
+                        <p style="font-size: 0.78rem; color: #bbb; margin-top: 4px;">Pipe & drape, spandex drapes, black carpet, 8ft "#50" marquee with balloons ($875.00)</p>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.5); padding: 12px; border-radius: 4px; border-left: 3px solid var(--gold-primary);">
+                        <strong style="color: var(--gold-light); font-size: 0.85rem;">DJ & DELIVERY INCLUDED:</strong>
+                        <p style="font-size: 0.78rem; color: #bbb; margin-top: 4px;">Professional DJ ($400.00) + Complete Delivery, Setup & Breakdown ($150.00)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <div style="font-family: 'Cinzel', serif; color: var(--gold-primary); font-size: 1.1rem; margin-bottom: 12px;">Live Investment Breakdown</div>
+            
+            <div class="summary-row">
+                <span>Selected Focal Point Option:</span>
+                <span id="focalPrice">$1,400.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Entryway Package:</span>
+                <span>$875.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Professional DJ Service:</span>
+                <span>$400.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery & Setup:</span>
+                <span>$150.00</span>
+            </div>
+
+            <div class="summary-total">
+                <span>TOTAL INVESTMENT:</span>
+                <span id="grandTotal">$2,825.00</span>
+            </div>
+
+            <div class="retainer-banner">
+                <p>BOOKING RETAINER REQUIRED (50%)</p>
+                <h4 id="retainerAmount">$1,412.50</h4>
+            </div>
+        </div>
+
+        <div class="signature-grid">
+            <div class="sig-container">
+                <span style="font-size: 0.75rem; color: var(--gold-primary); font-weight: 700;">CLIENT SIGNATURE:</span>
+                <button type="button" class="clear-btn" onclick="clearSig('sigClient')">CLEAR</button>
+                <canvas id="sigClient"></canvas>
+            </div>
+            <div class="sig-container">
+                <span style="font-size: 0.75rem; color: var(--gold-primary); font-weight: 700;">SUGAHPLUM REPRESENTATIVE:</span>
+                <button type="button" class="clear-btn" onclick="clearSig('sigRep')">CLEAR</button>
+                <canvas id="sigRep"></canvas>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button type="submit" class="btn-main">ACCEPT PROPOSAL & SECURE DATE</button>
+            <button type="button" class="btn-sub" onclick="window.print()">PRINT / DOWNLOAD PDF</button>
+        </div>
+
+    </form>
+
+    <footer>
+        ✦ Sugah Sweet. Results. Unforgettable. ✦
+    </footer>
+
+</div>
+
+<script>
+    let currentFocalPrice = 1400.00;
+    const baseFixedServices = 875.00 + 400.00 + 150.00; // Entryway + DJ + Delivery = 1425.00
+
+    function selectOption(optNumber, price) {
+        currentFocalPrice = price;
+        
+        // Visual selection state
+        document.getElementById('opt1Card').classList.remove('selected');
+        document.getElementById('opt2Card').classList.remove('selected');
+        
+        if(optNumber === 1) {
+            document.getElementById('opt1Card').classList.add('selected');
+            document.getElementById('selectedOptionInput').value = "Option 1 (Coroplast Display)";
+        } else {
+            document.getElementById('opt2Card').classList.add('selected');
+            document.getElementById('selectedOptionInput').value = "Option 2 (Pipe & Drape)";
+        }
+
+        // Calculate Totals
+        const total = currentFocalPrice + baseFixedServices;
+        const retainer = total / 2;
+
+        // Update UI
+        document.getElementById('focalPrice').innerText = '$' + currentFocalPrice.toFixed(2);
+        document.getElementById('grandTotal').innerText = '$' + total.toFixed(2);
+        document.getElementById('retainerAmount').innerText = '$' + retainer.toFixed(2);
+
+        // Update Hidden Form Inputs
+        document.getElementById('totalInvestmentInput').value = '$' + total.toFixed(2);
+        document.getElementById('retainerInput').value = '$' + retainer.toFixed(2);
+    }
+
+    // Touch & Mouse Signature Canvas Implementation
+    const sigCanvases = {};
+    const sigContexts = {};
+
+    ['sigClient', 'sigRep'].forEach(id => {
+        const canvas = document.getElementById(id);
+        if(!canvas) return;
+        sigCanvases[id] = canvas;
+        sigContexts[id] = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            const ctx = sigContexts[id];
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        setTimeout(resizeCanvas, 200);
+
+        let isDrawing = false;
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            if (e.touches && e.touches[0]) {
+                return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+            }
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const pos = getPos(e);
+            sigContexts[id].beginPath();
+            sigContexts[id].moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            sigContexts[id].lineTo(pos.x, pos.y);
+            sigContexts[id].stroke();
+        }
+
+        function stopDraw() { isDrawing = false; }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDraw);
+        canvas.addEventListener('mouseleave', stopDraw);
+
+        canvas.addEventListener('touchstart', startDraw, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', stopDraw);
+    });
+
+    function clearSig(id) {
+        const canvas = sigCanvases[id];
+        if (canvas) {
+            sigContexts[id].clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+</script>
+
+</body>
+</html>
